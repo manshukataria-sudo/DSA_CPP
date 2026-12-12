@@ -97,9 +97,7 @@ class Solution {
             }
         }
         
-        
         return topo;        // else just return the topo string
-        
         
     }
 };
