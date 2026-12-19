@@ -91,3 +91,70 @@ public:
         
     }
 };
+
+
+/**
+ * Using the FLoyd Warshall algorithm
+ */
+
+class Solution {
+public:
+    int findTheCity(int n, vector<vector<int>>& edges, int dis) {
+        
+        int m = edges.size();
+
+        // Using the Floyd Warshall algorithm
+
+        vector<vector<int>> dp(n, vector<int> (n, 1e9));
+
+        for(int i = 0; i < n; i++){
+            dp[i][i] = 0;               // minPath to node itself is 0
+        }
+
+        for(int i = 0; i < m; i++){
+
+            dp[edges[i][0]][edges[i][1]] = edges[i][2];     // adding distance in adj matrix, as Floyd warshall works on directed graph
+            dp[edges[i][1]][edges[i][0]] = edges[i][2];     
+        }
+
+        for(int via = 0; via < n; via++){
+
+            for(int i = 0; i < n; i++){
+
+                for(int j = 0; j < n; j++){
+
+                    // traversal via and check if distance can be reduced
+                    
+                    if(i!= via && j != via && dp[i][via] != 1e9 && dp[via][j] != 1e9 && dp[i][via] + dp[via][j] < dp[i][j]){
+                        dp[i][j] = dp[i][via] + dp[via][j];
+                    }
+                }
+            }
+        }
+        
+        int city = -1;
+        int inRange = INT_MAX; 
+        
+        for(int i = 0; i < n; i++){         // city with min cities in Range
+            
+            int helper = 0;
+            for(int j = 0; j < n; j++){
+                
+                if(dp[i][j] <= dis){
+                    helper ++;
+                }
+
+            }
+            
+            if(inRange >= helper){
+                inRange = helper;
+                city = i;
+            }
+            
+        }
+        
+        
+        return city;
+        
+    }
+};
