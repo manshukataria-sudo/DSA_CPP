@@ -1,13 +1,13 @@
 #include <iostream>
 #include <vector>
-
+#include <unordered_set>
 using namespace std;
 
 /**
  * https://leetcode.com/problems/number-of-provinces/
  * TC = O(n^2)
  * SC = O(n)
- * Using DSU
+ * Using BFS
  */
 class Solution {
    public:
@@ -32,5 +32,87 @@ class Solution {
             }
         }
         return count;
+    }
+};
+
+
+/** 
+* Using the DSU
+*/
+
+class Solution {
+public:
+    int find(int x, vector<int>& parent){
+
+        return parent[x] = (x == parent[x]) ? x : find(parent[x], parent);
+    }
+
+    void Union(int x, int y, vector<int>& parent, vector<int> & rank){
+
+        x = find(x, parent);
+
+        y = find(y, parent);
+
+        if(x == y) {
+            return;
+        }
+
+        if(rank[x] > rank[y]) {
+
+            parent[y] = x;
+        } 
+        else if (rank[x] < rank[y]){
+
+            parent[x] = y;
+        }
+        else {
+
+            parent[x] = y;
+
+            rank[y] += 1;
+        }
+    }
+    int findCircleNum(vector<vector<int>>& isConnected) {
+        
+
+        int n = isConnected.size();     // no. of nodes
+
+        vector<int> parent(n);
+
+        for(int i = 0; i < n; i++){
+
+            parent[i] = i;
+
+        }
+
+        vector<int> rank(n, 0);
+
+        for(int i = 0; i < n; i++){
+
+            for(int j = 0; j < n; j++){
+
+
+                if(isConnected[i][j] == 1){     // if there is an edge just do Union
+
+                    Union(i, j, parent, rank);
+
+                }
+
+            }
+        }
+
+        // at the end count the no. of unique parents from vector parent
+
+        unordered_set<int> unique;
+
+        for(int i = 0; i < n; i++ ){
+
+            find(i, parent);
+            
+            unique.insert(parent[i]);
+        }
+
+        return unique.size();
+
     }
 };
