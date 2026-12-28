@@ -103,16 +103,17 @@ public:
 
         // at the end count the no. of unique parents from vector parent
 
-        unordered_set<int> unique;
+        int ans = 0;
 
-        for(int i = 0; i < n; i++ ){
+        for(int i = 0; i < n; i++){
 
-            find(i, parent);
-            
-            unique.insert(parent[i]);
+            if(parent[i] == i){             // getting the parent Nodes
+                
+                ans += 1;
+            }
         }
 
-        return unique.size();
+        return ans;
 
     }
 };
