@@ -1,6 +1,6 @@
 # DSA CPP
 
-A collection of C++ implementations and practice programs for data structures, algorithms, object-oriented programming, and competitive programming topics.
+A collection of C++ implementations and practice programs for data structures, algorithms and object-oriented programming.
 
 ## Repository Structure
 
@@ -47,24 +47,3 @@ For example:
 g++ -std=c++17 -Wall -Wextra -pedantic test.cpp -o test
 ./test
 ```
-
-## Contributing
-
-Contributions are welcome.
-
-1. Fork the repository.
-2. Create a branch for your change:
-
-   ```bash
-   git checkout -b add-topic
-   ```
-
-3. Add or update C++ files in the appropriate topic directory.
-4. Compile and test the program before submitting it.
-5. Open a pull request describing the change.
-
-Please keep code clear and well formatted. The repository includes a `.clang-format` configuration for consistent formatting.
-
-## License
-
-No license has been specified for this repository.
