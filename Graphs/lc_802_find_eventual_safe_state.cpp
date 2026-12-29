@@ -10,42 +10,46 @@ using namespace std;
  * SC = O(V)
  */
 class Solution {
-   public:
-    bool dfs(int src, vector<bool>& visited, vector<vector<int>>& graph, vector<int>& dp) {
-        if (dp[src] != -1) {
+public:
+    bool dfs(vector<vector<int>>& graph, int src, vector<int>& dp, vector<int>& visited){
+
+        if(dp[src] != -1){
             return dp[src];
         }
 
-        if (visited[src] == true) {
-            return dp[src] = false;
+        if(visited[src]){           // previously visited node, cycle is detected, unsafe node
+            return false;
         }
 
         visited[src] = true;
-        bool ans = true;
 
-        for (auto node : graph[src]) {
-            ans = ans && dfs(node, visited, graph, dp);
-            if (!ans) {
-                return dp[src] = false;
+        bool safe = true;
+
+        for(auto &adj : graph[src]){                        
+            safe = safe && dfs(graph, adj, dp, visited);    // if any path leads to failure, current node is unsafe
+        }
+
+        dp[src] = safe;
+
+        return (dp[src] == 1) ? true : false;
+
+    }
+    vector<int> eventualSafeNodes(vector<vector<int>>& graph) {
+        
+        int n = graph.size();
+        vector<int> dp(n, -1);
+        vector<int> visited(n, false);
+
+        for(int i = 0; i < n; i++){
+            if(dp[i] == -1){                // just normal DFS, saving the state of nodes in DP array
+                dfs(graph, i, dp, visited);
             }
         }
 
-        return dp[src] = ans;
-    }
-    vector<int> eventualSafeNodes(vector<vector<int>>& graph) {
-        int n = graph.size();
-
-        vector<int> dp(n, -1);  // stores if state calculated or not safe or safe
-
         vector<int> ans;
 
-        for (int i = 0; i < n; i++) {
-            if (dp[i] == -1) {  // state not calculated, calculate it
-                vector<bool> visited(n, 0);
-                dfs(i, visited, graph, dp);
-            }
-
-            if (dp[i] == 1) {
+        for(int i = 0; i < n; i++){
+            if(dp[i] == 1){
                 ans.push_back(i);
             }
         }
